@@ -1,0 +1,205 @@
+openapi: 3.0.3
+info:
+  title: Dream Code Academy Enrollment API
+  description: API for handling enrollment form submissions
+  version: 1.0.0
+  contact:
+    name: Dream Code Academy
+    email: admin@dreamcodeacademy.com
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: https://dreamcodeacademy.com
+    description: Production server
+
+paths:
+  /api/enrollment:
+    post:
+      summary: Submit enrollment application
+      description: Submit a comprehensive enrollment application
+      operationId: submitEnrollmentApplication
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - phone
+                - course
+                - terms
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                  pattern: '^[a-zA-Z0-9\s]+$'
+                  description: Full name of the applicant
+                  example: "Jane Smith"
+                email:
+                  type: string
+                  format: email
+                  minLength: 5
+                  maxLength: 254
+                  description: Email address for contact
+                  example: "jane.smith@example.com"
+                phone:
+                  type: string
+                  pattern: '^[\+]?[1-9][\d]{0,15}$'
+                  description: Phone number in international format
+                  example: "+1234567890"
+                course:
+                  type: string
+                  enum:
+                    - coding-bootcamp
+                    - ai-development
+                    - computer-essentials
+                  description: Selected course
+                  example: "coding-bootcamp"
+                experience:
+                  type: string
+                  enum:
+                    - beginner
+                    - some
+                    - intermediate
+                    - advanced
+                  description: Programming experience level
+                  example: "beginner"
+                goals:
+                  type: string
+                  maxLength: 2000
+                  description: Career goals and aspirations
+                  example: "I want to become a full-stack developer"
+                source:
+                  type: string
+                  enum:
+                    - google
+                    - social
+                    - referral
+                    - advertisement
+                    - other
+                  description: How they heard about the academy
+                  example: "google"
+                terms:
+                  type: boolean
+                  description: Terms and conditions acceptance
+                  example: true
+                newsletter:
+                  type: boolean
+                  description: Newsletter subscription consent
+                  example: false
+            encoding:
+              name:
+                style: form
+              email:
+                style: form
+              phone:
+                style: form
+              course:
+                style: form
+              experience:
+                style: form
+              goals:
+                style: form
+              source:
+                style: form
+              terms:
+                style: form
+              newsletter:
+                style: form
+      responses:
+        '200':
+          description: Enrollment application submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Enrollment submitted successfully"
+                  applicationId:
+                    type: string
+                    format: uuid
+                    example: "123e4567-e89b-12d3-a456-426614174000"
+        '400':
+          description: Bad request - validation errors
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Missing required fields"
+                  details:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        field:
+                          type: string
+                        message:
+                          type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal server error"
+      tags:
+        - Enrollment
+
+components:
+  schemas:
+    EnrollmentApplication:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        course:
+          type: string
+        experience:
+          type: string
+        goals:
+          type: string
+        source:
+          type: string
+        termsAccepted:
+          type: boolean
+        newsletterOptIn:
+          type: boolean
+        submittedAt:
+          type: string
+          format: date-time
+        ipAddress:
+          type: string
+        userAgent:
+          type: string
+    ValidationError:
+      type: object
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+        code:
+          type: string

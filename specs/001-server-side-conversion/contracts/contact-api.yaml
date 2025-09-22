@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: Dream Code Academy Contact API
+  description: API for handling contact form submissions
+  version: 1.0.0
+  contact:
+    name: Dream Code Academy
+    email: admin@dreamcodeacademy.com
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: https://dreamcodeacademy.com
+    description: Production server
+
+paths:
+  /api/contact:
+    post:
+      summary: Submit contact form
+      description: Submit a contact form with student information
+      operationId: submitContactForm
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - course
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                  pattern: '^[a-zA-Z0-9\s]+$'
+                  description: Full name of the person submitting the form
+                  example: "John Doe"
+                email:
+                  type: string
+                  format: email
+                  minLength: 5
+                  maxLength: 254
+                  description: Email address for contact
+                  example: "john.doe@example.com"
+                course:
+                  type: string
+                  enum:
+                    - coding-bootcamp
+                    - ai-development
+                    - computer-essentials
+                  description: Course of interest
+                  example: "coding-bootcamp"
+                message:
+                  type: string
+                  maxLength: 1000
+                  description: Optional additional message
+                  example: "I'm interested in learning web development"
+            encoding:
+              name:
+                style: form
+              email:
+                style: form
+              course:
+                style: form
+              message:
+                style: form
+      responses:
+        '200':
+          description: Contact form submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Contact form submitted successfully"
+                  submissionId:
+                    type: string
+                    format: uuid
+                    example: "123e4567-e89b-12d3-a456-426614174000"
+        '400':
+          description: Bad request - validation errors
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Missing required fields"
+                  details:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        field:
+                          type: string
+                        message:
+                          type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal server error"
+      tags:
+        - Contact
+
+components:
+  schemas:
+    ContactSubmission:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        course:
+          type: string
+        message:
+          type: string
+        submittedAt:
+          type: string
+          format: date-time
+        ipAddress:
+          type: string
+        userAgent:
+          type: string
+    ValidationError:
+      type: object
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+        code:
+          type: string

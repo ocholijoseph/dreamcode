@@ -1,0 +1,25 @@
+# dreamcode Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-09-21
+
+## Active Technologies
+- Node.js 16+, JavaScript ES6+ + Express.js, Nodemailer, Multer (001-server-side-conversion)
+
+## Project Structure
+```
+backend/
+frontend/
+tests/
+```
+
+## Commands
+npm test; npm run lint
+
+## Code Style
+Node.js 16+, JavaScript ES6+: Follow standard conventions
+
+## Recent Changes
+- 001-server-side-conversion: Added Node.js 16+, JavaScript ES6+ + Express.js, Nodemailer, Multer
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

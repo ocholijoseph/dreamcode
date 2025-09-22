@@ -1,0 +1,1 @@
+{"requestId":"mfun2p4ic6nzhwplvcr","timestamp":"2025-09-22T04:41:29.192Z","method":"POST","url":"/api/enrollment","duration":1130.1680000000001,"statusCode":400,"memoryUsage":{"rss":119341056,"heapTotal":72847360,"heapUsed":45835296,"external":8024211,"arrayBuffers":4299792}}

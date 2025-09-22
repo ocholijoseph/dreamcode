@@ -1,0 +1,5 @@
+  EMAIL_USER="joseph@ocholi.com"
+  EMAIL_PASS="uP7;aY1~mT6_sA3*"
+  ADMIN_EMAIL="admin@ocholi.com"
+  PORT="3000"
+  MODE_ENV="development"
