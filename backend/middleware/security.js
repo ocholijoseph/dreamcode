@@ -11,7 +11,11 @@ const corsOptions = {
       'http://localhost:3000',
       'http://localhost:3001',
       'https://dreamcodeacademy.com',
-      'https://www.dreamcodeacademy.com'
+      'https://www.dreamcodeacademy.com',
+      'https://dreamcode.ng',
+      'https://www.dreamcode.ng',
+      'http://dreamcode.ng',
+      'http://www.dreamcode.ng'
     ];
     
     if (allowedOrigins.indexOf(origin) !== -1) {

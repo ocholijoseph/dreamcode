@@ -335,10 +335,65 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('keydown', function(e) {
         // ESC key closes mobile menu
         if (e.key === 'Escape') {
+            if (navToggle && navMenu) {
+                navToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        }
+    });
+
+    // Improved mobile touch handling
+    if ('ontouchstart' in window) {
+        // Add touch class for CSS targeting
+        document.body.classList.add('touch-device');
+
+        // Prevent double-tap zoom on buttons
+        const buttons = document.querySelectorAll('.btn, .nav-toggle');
+        buttons.forEach(button => {
+            button.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                e.target.click();
+            });
+        });
+
+        // Improved touch scrolling for mobile menu
+        if (navMenu) {
+            let isScrolling = false;
+            navMenu.addEventListener('touchstart', function() {
+                isScrolling = false;
+            });
+
+            navMenu.addEventListener('touchmove', function() {
+                isScrolling = true;
+            });
+
+            navMenu.addEventListener('touchend', function(e) {
+                if (!isScrolling && e.target.classList.contains('nav-link')) {
+                    navToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    // Handle orientation changes
+    window.addEventListener('orientationchange', function() {
+        // Close mobile menu on orientation change
+        if (navToggle && navMenu) {
             navToggle.classList.remove('active');
             navMenu.classList.remove('active');
         }
+
+        // Recalculate viewport height for mobile browsers
+        setTimeout(() => {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }, 500);
     });
+
+    // Set initial viewport height for mobile
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
 
     // Preload critical images (if any are added later)
     function preloadImages() {
@@ -385,14 +440,23 @@ document.addEventListener('DOMContentLoaded', function() {
     async function submitContactForm(formData) {
         const submitButton = document.querySelector('.contact-form button[type="submit"]');
         const originalText = submitButton.textContent;
-        
+
         submitButton.textContent = 'Sending...';
         submitButton.disabled = true;
-        
+
+        // Convert FormData to JSON
+        const formDataObj = {};
+        for (let [key, value] of formData.entries()) {
+            formDataObj[key] = value;
+        }
+
         try {
             const response = await fetch('/api/contact', {
                 method: 'POST',
-                body: formData
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formDataObj)
             });
             
             if (response.ok) {
@@ -413,14 +477,23 @@ document.addEventListener('DOMContentLoaded', function() {
     async function submitEnrollmentForm(formData) {
         const submitButton = document.getElementById('submitEnrollment');
         const originalText = submitButton.textContent;
-        
+
         submitButton.textContent = 'Submitting...';
         submitButton.disabled = true;
-        
+
+        // Convert FormData to JSON
+        const formDataObj = {};
+        for (let [key, value] of formData.entries()) {
+            formDataObj[key] = value;
+        }
+
         try {
             const response = await fetch('/api/enrollment', {
                 method: 'POST',
-                body: formData
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formDataObj)
             });
             
             if (response.ok) {

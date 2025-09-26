@@ -474,8 +474,13 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .course-hero {
+        padding: 100px 0 50px;
+    }
+
     .course-hero h1 {
         font-size: 2.5rem;
+        line-height: 1.2;
     }
 
     .course-meta {
@@ -490,6 +495,7 @@
 
     .overview-sidebar {
         position: static;
+        order: -1;
     }
 
     .curriculum-timeline::before {
@@ -532,6 +538,38 @@
     .cta-actions .btn {
         width: 100%;
         max-width: 300px;
+        min-height: 48px;
+    }
+
+    /* Touch-friendly interactions */
+    .btn {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    /* Better mobile spacing */
+    .course-overview,
+    .curriculum,
+    .instructors,
+    .testimonials,
+    .cta-section {
+        padding: 60px 0;
+    }
+
+    /* Mobile-optimized forms and inputs */
+    input, select, textarea {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    /* Improve readability */
+    .timeline-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .instructor-card,
+    .testimonial-card {
+        touch-action: manipulation;
     }
 }
 
@@ -542,10 +580,12 @@
 
     .course-hero h1 {
         font-size: 2rem;
+        line-height: 1.1;
     }
 
     .course-subtitle {
         font-size: 1.1rem;
+        line-height: 1.5;
     }
 
     .overview-content h2,
@@ -553,7 +593,7 @@
     .instructors h2,
     .testimonials h2,
     .cta-content h2 {
-        font-size: 2rem;
+        font-size: 1.75rem;
     }
 
     .timeline-content {
@@ -563,5 +603,71 @@
     .instructor-card,
     .testimonial-card {
         padding: 1.5rem;
+    }
+
+    /* Very small screen optimizations */
+    .course-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .fact-item {
+        padding: 0.5rem 0;
+    }
+
+    .timeline-marker {
+        width: 32px;
+        height: 32px;
+        font-size: 0.6rem;
+    }
+
+    .timeline-item {
+        padding-left: 50px;
+        margin-bottom: 2rem;
+    }
+
+    .curriculum-timeline::before {
+        left: 16px;
+    }
+
+    /* Improve button spacing */
+    .course-actions .btn,
+    .cta-actions .btn {
+        margin: 0.5rem 0;
+        padding: 0.875rem 1.5rem;
+    }
+
+    /* Better text wrapping */
+    .learning-list li,
+    .outcomes-list li,
+    .timeline-content li {
+        line-height: 1.6;
+    }
+}
+
+/* Additional mobile-specific styles */
+@media (max-width: 768px) {
+    /* Prevent horizontal scroll */
+    .course-hero,
+    .course-overview,
+    .curriculum,
+    .instructors,
+    .testimonials,
+    .cta-section {
+        overflow-x: hidden;
+    }
+
+    /* Improved viewport handling */
+    .course-hero {
+        min-height: 60vh;
+        min-height: calc(var(--vh, 1vh) * 60);
+    }
+
+    /* Better touch targets */
+    .nav-toggle,
+    .btn,
+    button {
+        min-height: 44px;
+        min-width: 44px;
     }
 }

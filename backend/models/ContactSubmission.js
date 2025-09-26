@@ -5,6 +5,7 @@ class ContactSubmission {
     this.id = uuidv4();
     this.name = data.name;
     this.email = data.email;
+    this.phone = data.phone || '';
     this.course = data.course;
     this.message = data.message || '';
     this.submittedAt = new Date().toISOString();
@@ -33,6 +34,15 @@ class ContactSubmission {
       errors.push('Email must be between 5 and 254 characters');
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
       errors.push('Invalid email format');
+    }
+
+    // Phone validation (optional)
+    if (data.phone && typeof data.phone === 'string') {
+      if (data.phone.length < 10 || data.phone.length > 20) {
+        errors.push('Phone number must be between 10 and 20 characters');
+      } else if (!/^[\+]?[0-9\s\-\(\)]+$/.test(data.phone)) {
+        errors.push('Invalid phone number format');
+      }
     }
 
     // Course validation

@@ -20,13 +20,42 @@ class EmailService {
         return;
       }
 
-      this.transporter = nodemailer.createTransporter({
-        service: 'gmail',
-        auth: {
-          user: emailUser,
-          pass: emailPass
-        }
-      });
+      // Determine email provider based on domain
+      const domain = emailUser.split('@')[1];
+      let transportConfig;
+
+      if (domain === 'gmail.com') {
+        transportConfig = {
+          service: 'gmail',
+          auth: { user: emailUser, pass: emailPass }
+        };
+      } else if (domain === 'outlook.com' || domain === 'hotmail.com') {
+        transportConfig = {
+          service: 'outlook',
+          auth: { user: emailUser, pass: emailPass }
+        };
+      } else if (domain === 'ocholi.com') {
+        // Specific configuration for ocholi.com mail server
+        transportConfig = {
+          host: 'ocholi.com',
+          port: 465,
+          secure: true, // SSL/TLS
+          auth: { user: emailUser, pass: emailPass },
+          tls: { rejectUnauthorized: false }
+        };
+      } else {
+        // For other custom domains, try common SMTP settings
+        console.warn(`Custom domain ${domain} detected. Email may not work without proper SMTP configuration.`);
+        transportConfig = {
+          host: `mail.${domain}`,
+          port: 587,
+          secure: false,
+          auth: { user: emailUser, pass: emailPass },
+          tls: { rejectUnauthorized: false }
+        };
+      }
+
+      this.transporter = nodemailer.createTransport(transportConfig);
 
       this.isConfigured = true;
       console.log('Email service initialized successfully');
@@ -50,7 +79,7 @@ class EmailService {
       const emailData = notification.getEmailData();
       
       const result = await this.transporter.sendMail({
-        from: process.env.EMAIL_USER,
+        from: `"Dream Code Academy" <${process.env.EMAIL_USER}>`,
         to: emailData.to,
         subject: emailData.subject,
         html: emailData.body

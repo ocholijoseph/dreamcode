@@ -36,6 +36,7 @@ class EmailNotification {
       <h2>New Contact Form Submission</h2>
       <p><strong>Name:</strong> ${submission.name}</p>
       <p><strong>Email:</strong> ${submission.email}</p>
+      <p><strong>Phone:</strong> ${submission.phone || 'Not provided'}</p>
       <p><strong>Course Interest:</strong> ${submission.getCourseDisplayName()}</p>
       <p><strong>Message:</strong> ${submission.message || 'No message provided'}</p>
       <p><strong>Submitted:</strong> ${new Date(submission.submittedAt).toLocaleString()}</p>
@@ -208,7 +209,7 @@ class EmailNotification {
     return {
       to: this.recipient,
       subject: this.subject,
-      html: this.body
+      body: this.body
     };
   }
 }
